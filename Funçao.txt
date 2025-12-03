@@ -1,0 +1,30 @@
+public double income(int year, int month) {
+		double sum = baseSalary;
+
+		Calendar cal = Calendar.getInstance();
+		for (HourContract c : contracts) {
+			cal.setTime(c.getData());
+			int c_year = cal.get(Calendar.YEAR);
+			int c_month = 1 + cal.get(Calendar.MONTH);
+			if (year == c_year && month == c_month) {
+				sum += c.totalValue();
+
+			}
+		}
+
+		return sum;
+
+A função income serve para calcular o rendimento total do trabalhador em um determinado ano e mês.
+
+Ano e mês são recebidos como parâmetros, indicando o período que queremos calcular.
+
+A variável sum começa recebendo o salário base, que é fixo e sempre faz parte do rendimento mensal.
+
+É criada uma instância de Calendar para que possamos extrair o ano e o mês das datas dos contratos.
+
+Dentro do for, usamos setTime para atualizar a data do Calendar com a data de cada contrato, e utilizamos get para buscar o ano e o mês correspondentes.
+
+Se o ano e o mês do contrato forem iguais aos parâmetros informados, o valor total daquele contrato é somado ao rendimento.
+
+Assim, ao final do processo, o método retorna a soma do salário base com todos os contratos correspondentes ao período desejado.
+
